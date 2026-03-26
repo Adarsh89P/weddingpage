@@ -1,0 +1,612 @@
+/* =====================================================
+   1. RESET & BASE STYLES
+===================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    background-color: #faf8f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Typography */
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+}
+
+.subtitle {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: #a89467;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* =====================================================
+   2. BUTTONS
+===================================================== */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.35s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+/* Primary */
+.btn-primary {
+    background-color: #2c3a32;
+    color: #fff;
+    border: 2px solid #2c3a32;
+}
+
+.btn-primary:hover {
+    background-color: #c9a05b;
+    border-color: #c9a05b;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Outline */
+.btn-outline {
+    background: transparent;
+    color: #c9a05b;
+    border: 2px solid #c9a05b;
+}
+
+.btn-outline:hover {
+    background-color: #c9a05b;
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(201,160,91,0.3);
+}
+
+/* Gold */
+.btn-gold {
+    background-color: #c9a05b;
+    color: #fff;
+    border: none;
+}
+
+.btn-gold:hover {
+    background-color: #2c3a32;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Full Width */
+.btn-full {
+    width: 100%;
+    text-align: center;
+}
+
+/* =====================================================
+   3. HERO SECTION
+===================================================== */
+.hero {
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 10%;
+    min-height: 85vh; /* Adjusted so it looks balanced on most screens */
+    gap: 60px; /* IMPORTANT: Adds the perfect breathing room between text and image */
+}
+
+.hero-content {
+    flex: 1; 
+    max-width: 550px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4.5rem; /* Slightly larger to match the impact of the image */
+    margin-bottom: 20px;
+    line-height: 1.1;
+    color: #1a1a1a;
+    text-align: left;
+}
+
+.accent-text {
+    font-style: italic;
+    color: #c9a05b; /* EXACT match to your button's gold color */
+    font-weight: 400;
+}
+
+.hero p {
+    text-align: left;
+    color: #666;
+    margin-bottom: 40px; /* Pushes the buttons down slightly */
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 480px; /* Forces the paragraph to wrap exactly like your screenshot */
+}
+
+.button-group {
+    display: flex;
+    gap: 15px;
+}
+
+.hero-image {
+    flex: 1.2; /* Gives the image slightly more room than the text */
+    display: flex;
+    justify-content: flex-end; 
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+    border-radius: 6px; /* Sharper, more elegant corners */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08); /* Premium soft drop shadow */
+    
+    /* This forces ANY uploaded color photo into that cinematic B&W look */
+    filter: grayscale(100%) contrast(115%); 
+}
+
+/* =====================================================
+   4. SECTION HEADER
+===================================================== */
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+}
+
+/* =====================================================
+   5. HOW IT WORKS
+===================================================== */
+.how-it-works {
+    padding: 80px 10%;
+    background-color: #f4f1eb;
+}
+
+.steps-grid {
+    display: flex;
+    gap: 40px;
+}
+
+.step {
+    flex: 1;
+    background: #fff;
+    padding: 40px 30px;
+    border-radius: 8px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.step:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+}
+
+.step-number {
+    font-size: 2rem;
+    color: #e5dac1;
+    margin-bottom: 15px;
+}
+
+.step p {
+    color: #666;
+}
+
+/* =====================================================
+   6. TEMPLATE CARDS
+===================================================== */
+.templates {
+    padding: 80px 10%;
+
+}
+
+.template-grid {
+    display: flex;
+    gap: 30px; /* Slightly tighter gap to match the image */
+    max-width: 1100px; /* IMPORTANT: Prevents cards from stretching too wide on big screens */
+    margin: 0 auto; /* Centers the grid on the page */
+}
+
+.template-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    transition: 0.4s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;   /* IMPORTANT */
+}
+
+.template-card:hover {
+    transform: translateY(-12px) scale(1.03);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.18);
+    z-index: 10;
+}
+.template-card:hover .card-top,
+.template-card:hover .card-bottom 
+
+.template-card h3,
+.template-card p {
+    transition: transform 0.3s ease;
+}
+
+.template-card:hover h3 {
+    transform: translateY(-3px);
+}
+
+.template-card:hover p {
+    transform: translateY(-2px);
+}
+/* Card Sections */
+.card-top {
+    height: 200px;  
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: left;
+}
+
+.card-bottom {
+    padding: 35px 30px;
+    flex: 1;   /* VERY IMPORTANT */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+     text-align: left;
+}
+
+/* Colors */
+.bg-pink { background-color: #f3dcdce5; }
+.bg-yellow { background-color: #fff8d6; }
+.bg-green { background-color: #d1fae5; }
+
+/* Icon */
+.gold-icon {
+width: 75px; 
+    height: 75px;
+    color: #c9a05b; 
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.template-card:hover .gold-icon {
+    transform: scale(1.25) translateY(-5px); /* Makes the icon grow and float up */
+    color: #b88d45; /* Darkens the gold slightly for depth */
+}
+
+/* =====================================================
+   EDITOR LAYOUT (FIXED)
+===================================================== */
+
+body.editor-page {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* HEADER */
+.editor-header {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+}
+
+.editor-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin: 0;
+    color: #333;
+}
+
+.back-btn {
+    position: absolute;
+    left: 20px;
+    text-decoration: none;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* MAIN LAYOUT */
+/* Make sure your HTML uses <div class="editor-container"> instead of <div class="workspace">! */
+.editor-container {
+    display: flex;
+    flex: 1;
+    height: calc(100vh - 60px);
+}
+
+/* LEFT PANEL */
+.sidebar {
+    width: 400px;
+    background: #fff;
+    padding: 30px;
+    border-right: 1px solid #eee;
+    overflow-y: auto;
+}
+.sidebar h2 {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    box-sizing: border-box;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #c9a05b;
+}
+.upload-box {
+    border: 2px dashed #e8dfcc;
+    border-radius: 6px;
+    padding: 25px 15px;
+    text-align: center;
+    background-color: #fff;
+    color: #888;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.upload-box:hover {
+    background-color: #fdfcf9;
+}
+
+.upload-icon {
+    color: #c9a05b;
+    font-size: 1.5rem;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* --- Bottom Actions Area --- */
+.sidebar-divider {
+    border: none;
+    border-top: 1px solid #e5e5e5;
+    margin: 30px 0 20px 0;
+}
+
+.qr-input-row {
+    display: flex;
+    gap: 10px;
+}
+
+.qr-input-row input {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.btn-qr {
+    background-color: #dfceb0;
+    color: #fff;
+    border: none;
+    padding: 0 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: inherit;
+    white-space: nowrap;
+    transition: opacity 0.3s;
+}
+
+.btn-qr:hover { opacity: 0.8; }
+
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.btn-save {
+    width: 100%;
+    background-color: #2c3a32;
+    color: #fff;
+    border: none;
+    padding: 15px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: opacity 0.3s;
+}
+
+.btn-save:hover { opacity: 0.9; }
+
+.split-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-outline-gold {
+    flex: 1;
+    background-color: transparent;
+    border: 1.5px solid #c9a05b;
+    color: #c9a05b;
+    padding: 12px;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.btn-outline-gold:hover {
+    background-color: #fdfaf5;
+}
+/* RIGHT PANEL */
+.preview-area {
+    flex: 1;
+    background: #f6f5f1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+/* CARD - Updated to match the wide rectangle in the video */
+.invitation-card {
+    background: #fff;
+    width: 100%;
+    max-width: 700px; /* Made wider */
+    padding: 70px 40px; /* Adjusted padding to push text to the middle */
+    border-radius: 6px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.06); /* Soft, premium shadow */
+}
+
+/* Small Subtitle on Card */
+.invitation-card .subtitle {
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    color: #c9a05b;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    display: block;
+    font-weight: 500;
+}
+
+/* TEXT - Horizontally aligned names */
+.couple-names {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: #333;
+    margin: 0;
+    font-weight: 400;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px; /* Adds perfect spacing between Groom, &, Bride */
+}
+
+/* This hides the <br> tags from your HTML so the text stays on one line */
+.couple-names br {
+    display: none;
+}
+
+.ampersand {
+    color: #c9a05b;
+    font-style: italic;
+    font-size: 2.8rem;
+    font-family: 'Playfair Display', serif;
+}
+/* =====================================================
+   10. ANIMATIONS
+===================================================== */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================================
+   11. FOOTER
+===================================================== */
+body { 
+    font-family: 'Lato', sans-serif; background-color: #faf8f5; color: #333; line-height: 1.6; text-align: center; } 
+.text-white { --tw-text-opacity: 1; color: rgb(255 255 255 / var(--tw-text-opacity, 1)); } 
+
+.bg-\[\#2C3E38\] { --tw-bg-opacity: 1; background-color: rgb(44 62 56 / var(--tw-bg-opacity, 1)); } 
+
+.py-12 { padding-top: 3rem; padding-bottom: 3rem; } .font-serif { font-family: 'Cormorant Garamond', serif; }
+.text-2xl {     
+    font-size: 1.5rem; line-height: 2rem; 
+}
+
+/* =====================================================
+   RIGHT SIDEBAR (DESIGN SELECTOR)
+===================================================== */
+.design-sidebar {
+    width: 260px; /* Fixed width for the right panel */
+    background: #fff;
+    border-left: 1px solid #eee;
+    padding: 30px 20px;
+    overflow-y: auto; /* Allows scrolling if you have many designs */
+}
+
+.design-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Space between the thumbnails */
+}
+
+/* The larger design thumbnails */
+.design-thumb {
+    width: 100%;
+    height: 140px; /* Taller to match your drawing */
+    border-radius: 8px;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: all 0.3s ease;
+    
+    /* Flexbox to center the theme name inside the thumbnail */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: #333;
+    text-align: center;
+    padding: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.design-thumb:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* Glowing gold border when selected */
+.design-thumb.active {
+    border-color: #c9a05b;
+    box-shadow: 0 0 0 2px rgba(201,160,91,0.2);
+}

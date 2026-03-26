@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Wedding Invitation Customizer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body class="editor-page">
+
+    <header class="editor-header">
+        <a href="index.html" class="back-btn">← Back</a>
+        <h1>Wedding Invitation</h1>
+        <div style="width: 60px;"></div> 
+    </header>
+
+    <div class="editor-container">
+        
+        <aside class="sidebar">
+            <h2>Customize Details</h2>
+            
+    <div class="input-group">
+                <label>Upload Photos</label>
+                <label class="upload-box" for="photos" style="display: block;">
+                    <span class="upload-icon">↑</span>
+                    <p>Click or drag photos here</p>
+                    <small>Upload multiple wedding photos</small>
+                </label>
+                <input type="file" id="photos" multiple style="display: none;"> 
+            </div>
+
+            <div class="input-group">
+                <label>Groom's Name *</label>
+                <input type="text" id="groom" placeholder="Enter groom's name"> 
+            </div>
+
+            <div class="input-group">
+                <label>Bride's Name *</label>
+                <input type="text" id="bride" placeholder="Enter bride's name">
+            </div>
+            
+
+            <div class="input-group">
+            <label>Wedding Date *</label>
+             <input type="date" id="date" name="weddingDate">
+             </div>
+            <div class="input-group">   
+                <label>Groom's Parents</label>
+                <input type="text" id="groomParents" placeholder="Mr. & Mrs. [Parent Names]">
+            </div>
+
+            <div class="input-group">
+                <label>Bride's Parents</label>
+                <input type="text" id="brideParents" placeholder="Mr. & Mrs. [Parent Names]">
+            </div>
+
+			<div class="input-group">
+				<label>Wedding Venue</label>
+				<input type="text" id="weddingVenue" placeholder="Venue name">
+			</div>
+
+			<div class="input-group">
+				<label>Wedding Address</label>
+				<input type="text" id="weddingAddress" placeholder="Full address">
+			</div>
+            
+			<div class="input-group">
+                <label>Reception Venue</label>
+				<input type="text" id="receptionVenue" placeholder="Venue name">
+            </div>
+			
+			<div class="input-group">
+				<label>Reception Address</label>
+				<input type="text" id="receptionAddress" placeholder="Full address">
+			</div>
+			
+            <hr class="sidebar-divider">
+
+			<div class="input-group">
+                <label>Photo Sharing URL</label>
+                <div class="qr-input-row">
+                    <input type="text" id="photoUrl" placeholder="https://your-photo-album.com">
+                    <button class="btn-qr" onclick="generateQR()">Generate QR</button>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn-save">Save Template</button>
+                <div class="split-buttons">
+                    <button class="btn-outline-gold" onclick="downloadImage()">
+                        ↓ Image
+                    </button>
+                    <button class="btn-outline-gold" onclick="downloadPDF()"> 
+                        ↓ PDF
+                    </button>
+                </div>
+            </div>
+
+        </aside>
+
+<main class="preview-area">
+            <div class="invitation-card" id="card">
+                <p class="subtitle">TOGETHER WITH THEIR FAMILIES</p>
+                
+                <p id="previewParents" class="preview-text" style="font-size: 0.9rem; margin-bottom: 20px;"></p>
+                
+                <p class="subtitle" style="margin-bottom: 30px;">REQUEST THE HONOR OF YOUR PRESENCE</p>
+                
+                <h2 class="couple-names">
+                    <span id="previewGroom">Groom</span>
+                    <span class="ampersand">&</span>
+                    <span id="previewBride">Bride</span>
+                </h2>
+                
+                <p id="previewDate" class="preview-text" style="margin-top: 20px; font-weight: 600;"></p>
+                
+                <p id="previewVenue" class="preview-text" style="margin-top: 10px; font-family: 'Playfair Display', serif; font-size: 1.2rem;"></p>
+                <p id="previewAddress" class="preview-text" style="font-size: 0.8rem; color: #666;"></p>
+                
+                <div id="gallery"></div>
+                <div id="qrcode-container" style="margin-top: 20px; display: flex; justify-content: center;"></div>
+            </div>
+        </main>
+        <aside class="design-sidebar">
+            <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 20px; font-size: 1.2rem;">Choose Design</h3>
+            
+            <div id="right-theme-container" class="design-list"></div>
+        </aside>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
